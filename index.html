@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>The Raspberry Pi Presentation Machine</title>
+
+		<link rel="stylesheet" href="css/reveal.css">
+		<link rel="stylesheet" href="css/theme/solarized.css">
+
+		<!-- Theme used for syntax highlighting of code -->
+		<link rel="stylesheet" href="lib/css/zenburn.css">
+
+		<!-- font awesome -->
+		<link rel="stylesheet" href="lib/font-awesome/css/font-awesome.min.css">
+
+		<!-- Custom style  -->
+		<link rel="stylesheet" type="text/css" href="css/style.css">
+
+
+		<!-- Printing and PDF exports -->
+		<script>
+			var link = document.createElement( 'link' );
+			link.rel = 'stylesheet';
+			link.type = 'text/css';
+			link.href = window.location.search.match( /print-pdf/gi ) ? 'css/print/pdf.css' : 'css/print/paper.css';
+			document.getElementsByTagName( 'head' )[0].appendChild( link );
+		</script>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<section data-background-color="black"></section>
+				<section data-background="assets/raspberry-pi-logo.png" id="logo">
+					<h1 style="color:white;">The Raspberry Pi Lean/Mean Presentation Machine</h1>
+                <div class="chart-icons">
+                    <i class="fa fa-bar-chart fa-5x" aria-hidden="true"></i>
+                    <p class="chart-icons__text">Cleveland Mid-Day Toastmasters Club,<br>February 2017</p>
+                    <i class="fa fa-file-powerpoint-o fa-5x" aria-hidden="true"></i>
+                </div>
+				</section>
+				<section>
+					<h1>Need for a new framework</h1>
+					<ol>
+						<li>Update data</li>
+						<li>Automate charts</li>
+						<li>Replace Powerpoint</li>
+					</ol>
+				</section>
+				<section>
+					<h1>Update data</h1>
+					<p><a href="https://fred.stlouisfed.org/series/GDPC1">
+					<img src="assets/Fred.png" style="height:400px;" alt="FRED at frb.stlouisfed.org">
+					</a></p>
+				</section>
+				<section>
+					<h1>Automate charts</h1>
+					<p></p><a href="https://d3js.org">
+					<img src="assets/d3js.png" style="height:400px;" alt="d3js.org">
+					</a></p>
+				</section>
+				<section>
+					<h1>Data file</h1>
+					<pre><code class="hljs" data-trim contenteditable>
+DATE,UNRATE,USRECM,EMPCHG
+2016-01-01,4.9,0,168.0
+2016-02-01,4.9,0,233.0
+2016-03-01,5.0,0,186.0
+2016-04-01,5.0,0,144.0
+2016-05-01,4.7,0,24.0
+2016-06-01,4.9,0,271.0
+2016-07-01,4.9,0,252.0
+2016-08-01,4.9,0,176.0
+2016-09-01,4.9,0,208.0
+2016-10-01,4.8,0,135.0
+2016-11-01,4.6,0,204.0
+2016-12-01,4.7,0,156.0
+					</code></pre>
+				</section>
+ 				<section id="labor">
+					<h2>Labor Market Situation</h2>
+					<p class="placeholder"></p>
+				</section>
+				<section>
+					<h1>Chart code</h1>
+					<pre><code class="hljs" data-trim contenteditable>
+// Define bar chart and add to chart
+pt.plotLaborMkt.chartGroup.selectAll("bar empchg")
+    .data(data)
+    .enter().append("rect")
+    .attr("class","bar empchg")
+    .attr("x", function(d) { return pt.plotLaborMkt.x(d.date); })
+    .attr("y", function(d) { return pt.plotLaborMkt.y1(d.empchg); })
+    .attr("width", pt.plotLaborMkt.x.bandwidth())
+    .style("fill", colors[0])
+    .attr("height",0)
+    .transition()
+    .duration(500)
+    .attr("height", function(d) { 
+        if (d.empchg<0) {
+            console.log(d);
+            console.log(d.empchg);
+            console.log(pt.plotLaborMkt.y1(d.empchg));
+        }
+        return pt.innerHeight-pt.plotLaborMkt.y1(d.empchg); 
+    });
+
+				</code></pre>
+				</section>
+				<section id="gdpctr">
+					<h2>GDP Growth Contributions</h2>
+					<p class="placeholder"></p>
+				</section>
+				<section id="map_ur_curr">
+					<h2>Current Unemployment Rates</h2>
+					<p class="placeholder"></p>
+				</section>
+				<section>
+					<h1>Presentation Solution</h1>
+					<ol>
+						<li>Web server</li>
+						<li>Browser</li>
+						<li>Full screen on boot</li>
+						<li>Portable</li>
+					</ol>
+				</section>
+				<section>
+					<h1>Raspberry Pi</h1>
+					<img src="assets/raspberry-pi.png" style="height:400px;" alt="Raspberry Pi, Credit Card Computer">
+				</section>
+				<section>
+					<h1>Portable Computer</h1>
+					<img src="assets/raspi-desktop.jpg" style="height:400px;" alt="Desktop with Portable Display, Keyboard, and Raspberry Pi">
+				</section>
+				<section>
+					<h1>Presentation Machine</h1>
+					<img src="assets/pi-machine.jpg" style="height:400px;" alt="Raspberry Pi Machine in Clear Enclosure">
+				</section>
+				<section>
+					<h1>My Desktop</h1>
+					<img src="assets/my-raspi.png" style="height:400px;" alt="Raspberry Pi OS Desktop">
+				</section>
+				<section>
+					<h1>Future work</h1>
+					<h2>Wifi access point</h2>
+					<p><i class="fa fa-wifi" aria-hidden="true" fa-2x></i>Pi_Network</p>
+					<p>Password: "********"</p>
+					<h2>Live survey</h2>
+				</section>
+				<section id="contact">
+					<h1>Contact</h1>
+					<div class="bigtext">					
+						<p><i class="fa fa-chrome" aria-hidden="true"></i> rubenhm.org</p>
+					</div>
+				</section>
+			</div>
+		</div>
+
+		<script src="lib/js/head.min.js"></script>
+		<script src="js/reveal.js"></script>
+		<!-- D3  -->
+		<script src="lib/js/d3.v4.min.js"></script>
+		<script src="lib/js/queue.v1.min.js"></script>
+		<script src="lib/js/topojson.v1.min.js"></script>
+		<script src="lib/js/simple-statistics.min.js"></script>
+		<!-- REVEAL TO D3 -->
+		<script src="js/reveal-to-d3-config.js"></script>
+		<script src="js/reveal-to-d3.js"></script>
+		<script src="lib/js/common.js"></script>
+		<!-- D3 CHARTS -->
+		<script src="js/d3charts/d3-common.js"></script>
+		<script src="js/d3charts/gdp_ctr.js"></script>
+		<script src="js/d3charts/labor.js"></script>
+		<script src="js/d3charts/map_ur_curr.js"></script>
+		<!-- REVEAL INITIALIZE -->
+		<script src="js/reveal-init.js"></script>
+
+	</body>
+</html>
